@@ -41,10 +41,10 @@ $lnk.Save()
 
 # Para que salga en Configuración > Aplicaciones instaladas.
 New-Item $registro -Force | Out-Null
-$quitar = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{0}" -Quitar' -f (Join-Path $carpeta 'instalar.ps1')
+$orden = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{0}" -Quitar' -f (Join-Path $carpeta 'instalar.ps1')
 @{
     DisplayName = '7zipr'; DisplayVersion = '0.1.0'; DisplayIcon = $programa; InstallLocation = $carpeta
-    UninstallString = $quitar; QuietUninstallString = $quitar
+    UninstallString = $orden; QuietUninstallString = $orden
 }.GetEnumerator() | ForEach-Object { Set-ItemProperty $registro $_.Key $_.Value }
 'NoModify', 'NoRepair' | ForEach-Object { Set-ItemProperty $registro $_ 1 -Type DWord }
 Set-ItemProperty $registro EstimatedSize ([int]((Get-Item $programa).Length / 1KB)) -Type DWord
